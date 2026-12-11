@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules
+dist
+
+# Environment & secrets (절대 GitHub에 올라가지 않도록 차단!)
+.env
+.env.*
+!.env.example
+*.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db

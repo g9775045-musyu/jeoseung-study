@@ -1,0 +1,57 @@
+/* ==========================================================================
+   듀오링고(Duolingo) 디자인 토큰 (색상 · 글꼴 · 여백 · 모서리)
+   - 요청서 3단계에 명시된 공식 색상 코드를 그대로 변수로 정리했습니다.
+   ========================================================================== */
+
+:root {
+  /* 1. 핵심 브랜드 색상 (초록 계열) */
+  --duo-green: #58cc02;          /* 기본 초록 (메인 버튼, 완료, 진행 막대) */
+  --duo-green-shadow: #58a700;   /* 초록 입체 그림자 (아래 4px / 8px) */
+  --duo-green-light: #d7ffb8;    /* 정답 띠 연두 배경 */
+  --duo-green-text: #58a700;     /* 정답 강조 글씨 */
+
+  /* 2. 파랑 계열 (선택, 보석, 말하기, 링크) */
+  --duo-blue: #1cb0f6;           /* 기본 파랑 */
+  --duo-blue-shadow: #1899d6;    /* 파랑 입체 그림자 */
+  --duo-blue-light: #ddf4ff;     /* 선택된 카드·탭 연한 파랑 배경 */
+  --duo-blue-border: #84d8ff;    /* 선택된 카드·탭 파랑 테두리 */
+
+  /* 3. 강조 색상 (하트, 불꽃, XP/별, 보라 단원) */
+  --duo-red: #ff4b4b;            /* 하트, 오답 빨강 */
+  --duo-red-shadow: #ea2b2b;     /* 빨강 입체 그림자 */
+  --duo-red-light: #ffdfe0;      /* 오답 띠 연한 빨강 배경 */
+
+  --duo-orange: #ff9600;         /* 연속 학습 불꽃, 콤보 주황 */
+  --duo-orange-shadow: #e07b00;  /* 주황 입체 그림자 */
+
+  --duo-yellow: #ffc800;         /* XP, 별, 트로피 노랑 */
+  --duo-yellow-shadow: #e5a500;  /* 노랑 입체 그림자 */
+
+  --duo-purple: #ce82ff;         /* 2단원·슈퍼 듀오링고 보라 */
+  --duo-purple-shadow: #a568cc;  /* 보라 입체 그림자 */
+
+  /* 4. 중립 색상 (배경, 테두리, 글자) */
+  --duo-white: #ffffff;
+  --duo-bg: #ffffff;             /* 앱 기본 흰 배경 */
+  --duo-surface: #f7f7f7;        /* 연한 회색 바탕 (입력창 등) */
+  --duo-border: #e5e5e5;         /* 회색 테두리 및 비활성 배경 */
+  --duo-border-dark: #cecece;    /* 회색 입체 그림자 */
+  --duo-text: #4b4b4b;           /* 기본 본문 글자색 */
+  --duo-text-muted: #777777;     /* 보조 설명 글자색 */
+  --duo-text-disabled: #afafaf;  /* 비활성 버튼 글자색 */
+
+  /* 5. 글꼴 설정 (둥글고 굵은 폰트 조합) */
+  --font-main: 'Nunito', 'Noto Sans KR', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+
+  /* 6. 모서리 둥글기 및 입체 그림자 두께 */
+  --radius-btn: 16px;            /* 버튼·카드 모서리 16px */
+  --radius-chip: 14px;           /* 단어 조각 모서리 */
+  --shadow-depth: 4px;           /* 기본 아래쪽 4px 입체 그림자 */
+  --shadow-pressed: 1px;         /* 눌렀을 때 남는 1px 그림자 */
+  --press-offset: 3px;           /* 눌렀을 때 아래로 3px 이동 */
+
+  /* 7. 휴대폰 화면 기준 규격 (iPhone 14 기준 390×844) */
+  --phone-width: 390px;
+  --phone-height: 844px;
+}

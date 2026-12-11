@@ -1,0 +1,224 @@
+/* ==========================================================================
+   3D 아기 저승사자 캐릭터 프레임 · 도깨비불 · 감정(분노→인도) 연출 스타일
+   ========================================================================== */
+
+@keyframes reaper-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-4px) rotate(-3deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(3deg);
+  }
+  60% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  80% {
+    transform: translateX(3px) rotate(2deg);
+  }
+}
+
+@keyframes wisp-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.18);
+    opacity: 1;
+  }
+}
+
+.reaper-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: duo-breathe 2.8s ease-in-out infinite;
+}
+
+.reaper-avatar-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3.5px solid #2b3a4a;
+  background-color: #1b2430;
+  box-shadow:
+    0 6px 16px rgba(20, 34, 56, 0.25),
+    0 0 14px rgba(102, 226, 255, 0.42);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.reaper-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* 평온/기본 상태: 은은한 푸른 도깨비불 글로우 */
+.reaper-avatar--calm .reaper-avatar-frame {
+  border-color: #46c8e8;
+}
+
+/* 기쁨/칭찬 상태: 밝은 초록+황금 글로우 */
+.reaper-avatar--happy .reaper-avatar-frame {
+  border-color: var(--duo-yellow);
+  box-shadow:
+    0 6px 18px rgba(255, 200, 0, 0.38),
+    0 0 18px rgba(88, 204, 2, 0.35);
+}
+
+/* 무섭게 화냄 상태: 붉은 테두리 + 번개 떨림 + 강렬한 색조 */
+.reaper-avatar--angry {
+  animation: reaper-shake 0.34s ease-in-out infinite;
+}
+
+.reaper-avatar--angry .reaper-avatar-frame {
+  border-color: var(--duo-red);
+  box-shadow:
+    0 0 0 4px rgba(255, 75, 75, 0.28),
+    0 0 22px rgba(255, 50, 50, 0.65);
+}
+
+@keyframes reaper-img-fade {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reaper-img-fade {
+  animation: reaper-img-fade 0.28s ease-out;
+}
+
+.reaper-avatar--angry .reaper-avatar-img {
+  transform: scale(1.04);
+}
+
+/* 부드럽게 인도 상태: 따뜻한 달빛 황금 테두리 */
+.reaper-avatar--gentle .reaper-avatar-frame {
+  border-color: var(--duo-yellow);
+  box-shadow:
+    0 0 0 4px rgba(255, 200, 0, 0.24),
+    0 0 18px rgba(255, 214, 102, 0.6);
+}
+
+/* 떠다니는 푸른 도깨비불 장식 */
+.reaper-wisp {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #7cf3ff 55%, rgba(124, 243, 255, 0) 100%);
+  box-shadow: 0 0 10px #7cf3ff;
+  pointer-events: none;
+  animation: wisp-float 2.2s ease-in-out infinite;
+}
+
+.reaper-wisp--left {
+  top: 12%;
+  left: -4px;
+  animation-delay: 0s;
+}
+
+.reaper-wisp--right {
+  bottom: 22%;
+  right: -4px;
+  animation-delay: 0.9s;
+}
+
+.reaper-avatar--angry .reaper-wisp {
+  background: radial-gradient(circle, #fff3b0 0%, #ff4b4b 60%, rgba(255, 75, 75, 0) 100%);
+  box-shadow: 0 0 12px #ff4b4b;
+}
+
+/* 우측 하단 작은 감정 배지 */
+.reaper-mood-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid var(--duo-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.reaper-avatar--angry .reaper-mood-badge {
+  background-color: var(--duo-red);
+  border-color: #ffffff;
+}
+
+.reaper-avatar--gentle .reaper-mood-badge {
+  background-color: #fff4cc;
+  border-color: var(--duo-yellow);
+}
+
+/* 2단계 감정 전환(분노 → 부드러운 인도) 멘토 박스 */
+.reaper-mentor-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.reaper-mentor-box--angry {
+  background-color: rgba(234, 43, 43, 0.14);
+  border: 2px solid var(--duo-red);
+  color: #b71c1c;
+}
+
+.reaper-mentor-box--gentle {
+  background-color: rgba(255, 248, 225, 0.96);
+  border: 2px solid var(--duo-yellow);
+  color: #5d4037;
+}
+
+/* 홈 상단 섹션 선택 탭 바 (섹션 1 · 섹션 2 · 섹션 3) */
+.section-switcher {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px 4px;
+  background-color: var(--duo-bg);
+}
+
+.section-pill-btn {
+  flex: 1;
+  border: 2px solid var(--duo-border);
+  border-bottom-width: 3px;
+  border-radius: 12px;
+  padding: 7px 6px;
+  background-color: var(--duo-white);
+  color: var(--duo-text-muted);
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.section-pill-btn--active {
+  background-color: var(--duo-blue-light);
+  border-color: var(--duo-blue-border);
+  color: var(--duo-blue);
+}

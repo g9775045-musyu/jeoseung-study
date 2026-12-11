@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Phase 6: 22단계(온보딩) · 23단계(푸시 알림) · 25단계(다크 모드 · 큰 글자)
+   ========================================================================== */
+
+/* 25단계: 다크 모드 디자인 토큰 덮어쓰기 */
+[data-theme='dark'] {
+  --duo-bg: #131f24;
+  --duo-white: #1b2a32;
+  --duo-surface: #202f36;
+  --duo-border: #37464f;
+  --duo-border-dark: #2a373f;
+  --duo-text: #f1f7fb;
+  --duo-text-muted: #9bb1bd;
+  --duo-text-disabled: #52656d;
+  --duo-blue-light: #1a3546;
+  --duo-green-light: #1e3b18;
+  --duo-red-light: #3d1e20;
+}
+
+[data-theme='dark'] .phone-shell,
+[data-theme='dark'] .status-bar,
+[data-theme='dark'] .home-indicator-wrap,
+[data-theme='dark'] .lesson-footer,
+[data-theme='dark'] .duo-modal-sheet,
+[data-theme='dark'] .celebration-screen,
+[data-theme='dark'] .week-streak-card,
+[data-theme='dark'] .quest-card,
+[data-theme='dark'] .shop-item-row,
+[data-theme='dark'] .speech-bubble,
+[data-theme='dark'] .speech-bubble::before,
+[data-theme='dark'] .speak-btn {
+  background-color: var(--duo-bg);
+  color: var(--duo-text);
+}
+
+[data-theme='dark'] .status-bar {
+  color: #f1f7fb;
+}
+
+[data-theme='dark'] .home-indicator {
+  background-color: #f1f7fb;
+}
+
+[data-theme='dark'] .reward-card__inner {
+  background-color: #131f24;
+}
+
+[data-theme='dark'] .league-row--me {
+  background-color: #1e3b18;
+}
+
+/* 25단계: 큰 글자 모드 대응 */
+[data-font-scale='large'] .lesson-prompt {
+  font-size: 25px;
+}
+
+[data-font-scale='large'] .unit-header__title {
+  font-size: 21px;
+}
+
+[data-font-scale='large'] .duo-btn,
+[data-font-scale='large'] .word-chip,
+[data-font-scale='large'] .speech-bubble__text {
+  font-size: 18px;
+}
+
+/* 22단계: 초록 스플래시 화면 */
+.splash-screen {
+  flex: 1;
+  background-color: var(--duo-green);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.splash-brand {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-top: 10px;
+}
+
+/* 23단계: iOS 스타일 상단 푸시 알림 배너 */
+@keyframes push-drop {
+  0% {
+    transform: translate(-50%, -120%);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.push-notification-banner {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  background-color: rgba(255, 255, 255, 0.96);
+  color: #222222;
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  z-index: 200;
+  animation: push-drop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.push-notification-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--duo-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* 25단계: 데모 진행 중 배지 */
+.demo-pill {
+  position: absolute;
+  top: 48px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 75, 75, 0.92);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  z-index: 180;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

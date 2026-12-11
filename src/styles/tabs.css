@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Phase 5: 리그 · 퀘스트 · 상점 · 프로필 · 연습 · 슈퍼 듀오링고 스타일
+   ========================================================================== */
+
+.tab-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 16px 28px;
+}
+
+.tab-scroll::-webkit-scrollbar {
+  width: 0;
+}
+
+.tab-page-title {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 14px;
+}
+
+/* 17단계: 리그 방패 배지 줄 & 30명 순위표 */
+.league-shields-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 4px 12px;
+  margin-bottom: 8px;
+}
+
+.league-shields-row::-webkit-scrollbar {
+  height: 0;
+}
+
+.league-shield-item {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.45;
+  transform: scale(0.88);
+}
+
+.league-shield-item--current {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.league-zone-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.league-zone-divider--promo {
+  color: var(--duo-green);
+}
+
+.league-zone-divider--demo {
+  color: var(--duo-red);
+}
+
+.league-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  margin-bottom: 4px;
+}
+
+.league-row--me {
+  background-color: #e8fad8;
+  border: 2px solid var(--duo-green);
+}
+
+.league-rank {
+  width: 28px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.league-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* 18단계: 퀘스트 진행 막대 + 상자 */
+.quest-card {
+  border: 2px solid var(--duo-border);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  padding: 14px;
+  background-color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.quest-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quest-progress-track {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--duo-border);
+  overflow: hidden;
+}
+
+.quest-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--duo-yellow);
+  transition: width 0.4s ease;
+}
+
+.quest-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #5b4300;
+}
+
+/* 19단계: 상점 슈퍼 배너 & 상품 카드 */
+.super-promo-banner {
+  border-radius: 18px;
+  padding: 18px 16px;
+  background: linear-gradient(135deg, #1b2859 0%, #3b48c8 50%, #9b51e0 100%);
+  color: #ffffff;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 0 #151e45;
+  cursor: pointer;
+}
+
+.shop-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--duo-border);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  margin-bottom: 12px;
+}
+
+/* 20단계: 프로필 헤더 & 4장 통계 카드 */
+.profile-header-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px 16px;
+  border-bottom: 2px solid var(--duo-border);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.profile-settings-btn {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.profile-avatar-circle {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #58cc02 0%, #89e219 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 3px var(--duo-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* 21단계: 슈퍼 듀오링고 전체 화면 (보라+파랑 그라데이션) */
+.super-screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+  background: linear-gradient(160deg, #131c46 0%, #2b3fb8 46%, #8e44ec 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.super-screen::-webkit-scrollbar {
+  width: 0;
+}
+
+.super-plan-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.super-plan-card--selected {
+  border-color: #58ff9a;
+  background-color: rgba(88, 255, 154, 0.16);
+}
+
+.super-popular-tag {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #58ff9a, #1cb0f6);
+  color: #10203a;
+  font-size: 11px;
+  font-weight: 900;
+}

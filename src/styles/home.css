@@ -1,0 +1,433 @@
+/* ==========================================================================
+   홈 화면 · 상단 막대 · 지그재그 학습 경로 · 말풍선 · 하단 6개 탭 스타일
+   ========================================================================== */
+
+/* 캐릭터 숨쉬기 & 눈 깜박임 애니메이션 (24단계 손맛 미리 적용) */
+@keyframes duo-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.015);
+  }
+}
+
+@keyframes duo-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes duo-float {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -6px);
+  }
+}
+
+@keyframes popover-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.duo-char-breathe {
+  animation: duo-breathe 2.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.duo-char-blink {
+  animation: duo-blink 4.2s ease-in-out infinite;
+  transform-origin: center 44px;
+}
+
+/* ==========================================================================
+   4단계. 홈 위 막대 (TopStatsBar)
+   ========================================================================== */
+
+.top-stats-bar {
+  flex-shrink: 0;
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--duo-bg);
+  border-bottom: 2px solid var(--duo-border); /* 막대 아래 회색 선 2px */
+  z-index: 30;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 800;
+  transition: background-color 0.12s ease, transform 0.08s ease;
+}
+
+.stat-pill:hover {
+  background-color: var(--duo-surface);
+}
+
+.stat-pill:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   5단계. 학습 경로 (LearningPath)
+   ========================================================================== */
+
+.home-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 16px 28px;
+}
+
+.home-scroll-area::-webkit-scrollbar {
+  width: 0;
+}
+
+.unit-section {
+  margin-bottom: 28px;
+}
+
+/* 단원 머리 배너 (초록 → 보라 → 파랑) */
+.unit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px;
+  border-radius: 16px;
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--unit-shadow, #58a700);
+  background-color: var(--unit-main, #58cc02);
+  margin-bottom: 26px;
+}
+
+.unit-header__kicker {
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+}
+
+.unit-header__title {
+  font-size: 19px;
+  font-weight: 900;
+  margin-top: 2px;
+  line-height: 1.25;
+}
+
+.unit-guide-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 2px solid rgba(0, 0, 0, 0.14);
+  border-bottom-width: 4px;
+  background-color: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.06s ease, border-bottom-width 0.06s ease;
+}
+
+.unit-guide-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* 지그재그 노드 열 */
+.path-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 0 6px;
+}
+
+.path-node-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.path-node-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 지름 70px 안팎, 아래로 8px 진한 그림자 입체 동그라미 */
+.lesson-node {
+  position: relative;
+  width: 72px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  background-color: var(--node-bg, #58cc02);
+  box-shadow: 0 8px 0 var(--node-shadow, #58a700);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+/* 위쪽 살짝 빛나는 하이라이트 */
+.lesson-node::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 16px;
+  width: 20px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.lesson-node:active {
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 var(--node-shadow, #58a700);
+}
+
+.lesson-node--locked {
+  --node-bg: #e5e5e5;
+  --node-shadow: #b7b7b7;
+}
+
+.lesson-node--chest {
+  background: transparent;
+  box-shadow: none;
+  width: 72px;
+  height: 64px;
+}
+
+.lesson-node--chest::after {
+  display: none;
+}
+
+.lesson-node--chest:active {
+  transform: scale(0.92);
+  box-shadow: none;
+}
+
+/* 지금 할 칸 바깥 회색 고리 */
+.active-ring {
+  position: relative;
+  padding: 9px;
+  border-radius: 50%;
+  border: 6px solid #e5e5e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* "시작" 말풍선 (위아래 살랑임) */
+.start-bubble {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  color: var(--unit-main, #58cc02);
+  border: 2px solid var(--duo-border);
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 var(--duo-border);
+  animation: duo-float 1.6s ease-in-out infinite;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.start-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 11px;
+  height: 11px;
+  background-color: #ffffff;
+  border-right: 2px solid var(--duo-border);
+  border-bottom: 2px solid var(--duo-border);
+}
+
+/* 지그재그 빈자리에 놓이는 캐릭터 일러스트 */
+.path-character-slot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.path-character-slot--right {
+  right: 12px;
+}
+
+.path-character-slot--left {
+  left: 12px;
+}
+
+/* ==========================================================================
+   6단계. 레슨 열기 말풍선 상자 (LessonPopover)
+   ========================================================================== */
+
+.lesson-popover {
+  position: relative;
+  width: calc(100% - 8px);
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  color: #ffffff;
+  background-color: var(--pop-bg, #58cc02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  animation: popover-pop 0.16s ease-out;
+  z-index: 20;
+}
+
+.lesson-popover--locked {
+  background-color: #f7f7f7;
+  color: var(--duo-text-muted);
+  border: 2px solid var(--duo-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.lesson-popover__arrow {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%) rotate(45deg);
+  background-color: inherit;
+}
+
+.lesson-popover--locked .lesson-popover__arrow {
+  border-left: 2px solid var(--duo-border);
+  border-top: 2px solid var(--duo-border);
+}
+
+.lesson-popover__title {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.lesson-popover__sub {
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.92;
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   16단계. 하단 6개 탭 (BottomNav)
+   ========================================================================== */
+
+.bottom-nav {
+  flex-shrink: 0;
+  height: 64px;
+  padding: 6px 8px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  background-color: var(--duo-bg);
+  border-top: 2px solid var(--duo-border);
+  z-index: 30;
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+/* 고른 칸: 연한 파랑 바탕(#ddf4ff) + 파랑 테두리(#84d8ff) */
+.bottom-nav__item--active {
+  background-color: var(--duo-blue-light);
+  border-color: var(--duo-blue-border);
+}
+
+/* ==========================================================================
+   공통 모달 (국기 과정 선택 · 불꽃 달력 · 하트 충전 · 공책 핵심 표현)
+   ========================================================================== */
+
+.duo-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+
+.duo-modal-sheet {
+  width: 100%;
+  max-height: 78%;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 24px 24px 0 0;
+  padding: 20px 20px 28px;
+  animation: popover-pop 0.18s ease-out;
+}
+
+.duo-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.duo-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--duo-surface);
+  color: var(--duo-text-muted);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}

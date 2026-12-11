@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Phase 3: 레슨 화면 · 진행 막대 · 4가지 문제 유형 · 정답/오답 띠 스타일
+   ========================================================================== */
+
+@keyframes slide-up-banner {
+  0% {
+    transform: translateY(100%);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heart-shake {
+  0%,
+  100% {
+    transform: translateX(0) scale(1);
+  }
+  20% {
+    transform: translateX(-5px) scale(1.2);
+  }
+  40% {
+    transform: translateX(5px) scale(0.95);
+  }
+  60% {
+    transform: translateX(-4px) scale(1.1);
+  }
+  80% {
+    transform: translateX(3px) scale(0.95);
+  }
+}
+
+@keyframes wave-bounce {
+  0%,
+  100% {
+    height: 8px;
+  }
+  50% {
+    height: 28px;
+  }
+}
+
+@keyframes combo-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lesson-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--duo-bg);
+}
+
+/* ==========================================================================
+   7단계. 레슨 머리 (X 닫기 · 0.5s 진행 막대 + 흰 반사광 · 하트)
+   ========================================================================== */
+
+.lesson-header {
+  flex-shrink: 0;
+  padding: 10px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lesson-header__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lesson-close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #afafaf;
+  font-size: 22px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lesson-close-btn:active {
+  transform: scale(0.9);
+}
+
+/* 회색 바탕 진행 막대 */
+.progress-track {
+  position: relative;
+  flex: 1;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--duo-border);
+  overflow: hidden;
+}
+
+/* 초록(또는 연속 정답 시 주황)이 0.5초 동안 차오르는 바 */
+.progress-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--duo-green);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  min-width: 14px;
+}
+
+.progress-fill--combo {
+  background-color: var(--duo-orange);
+}
+
+/* 막대 위쪽 흰 반사광 한 줄 */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.lesson-heart-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--duo-red);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.lesson-heart-badge--shake {
+  animation: heart-shake 0.45s ease;
+}
+
+.combo-label {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--duo-orange);
+  animation: combo-pop 0.3s ease-out;
+  height: 16px;
+}
+
+/* ==========================================================================
+   문제 본문 공통 영역
+   ========================================================================== */
+
+.lesson-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 20px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-prompt {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--duo-text);
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+/* 8단계: 그림 고르기 2×2 카드 그리드 */
+.image-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.image-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 152px;
+  text-align: center;
+}
+
+.image-choice-emoji {
+  font-size: 52px;
+  line-height: 1;
+}
+
+.image-choice-label {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* 9단계: 문장 번역 캐릭터 + 말풍선 */
+.character-bubble-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.speech-bubble {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--duo-border);
+  background-color: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+
+.speech-bubble:active {
+  background-color: var(--duo-surface);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background-color: #ffffff;
+  border-left: 2px solid var(--duo-border);
+  border-bottom: 2px solid var(--duo-border);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.speech-bubble__text {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--duo-text);
+}
+
+/* 영어 문장 아래 점선 (10단계 말하기) */
+.speech-bubble__text--dotted {
+  border-bottom: 2px dotted #afafaf;
+  padding-bottom: 2px;
+}
+
+/* 가운데 밑줄 두 줄 (번역 답안 영역) */
+.answer-lines {
+  position: relative;
+  min-height: 112px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 8px 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 52px,
+    var(--duo-border) 52px,
+    var(--duo-border) 54px
+  );
+  border-top: 2px solid var(--duo-border);
+}
+
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+  margin-top: auto;
+  padding-bottom: 8px;
+}
+
+/* 10단계: 말하기 버튼 & 소리 파형 막대 5개 */
+.speak-btn {
+  width: 100%;
+  min-height: 82px;
+  border-radius: 18px;
+  border: 2px solid var(--duo-border);
+  border-bottom-width: 4px;
+  background-color: #ffffff;
+  color: var(--duo-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.06s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.speak-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.speak-btn--listening {
+  background-color: var(--duo-blue-light);
+  border-color: var(--duo-blue-border);
+}
+
+.wave-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+}
+
+.wave-bar {
+  width: 5px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--duo-blue);
+  animation: wave-bounce 0.65s ease-in-out infinite;
+}
+
+.skip-speak-btn {
+  margin-top: 16px;
+  border: none;
+  background: transparent;
+  color: #afafaf;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 8px;
+  align-self: center;
+}
+
+/* 11단계: 듣고 쓰기 (큰 스피커 + 거북이 버튼 + 입력창) */
+.listen-buttons-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0 28px;
+}
+
+.listen-big-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  border: none;
+  background-color: var(--duo-blue);
+  box-shadow: 0 6px 0 var(--duo-blue-shadow);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.listen-big-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--duo-blue-shadow);
+}
+
+.listen-turtle-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  border: none;
+  background-color: var(--duo-blue);
+  box-shadow: 0 5px 0 var(--duo-blue-shadow);
+  color: #ffffff;
+  font-size: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.listen-turtle-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--duo-blue-shadow);
+}
+
+.listen-textarea {
+  width: 100%;
+  min-height: 132px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid var(--duo-border);
+  background-color: var(--duo-surface);
+  color: var(--duo-text);
+  font-size: 18px;
+  font-weight: 700;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  caret-color: var(--duo-blue); /* 깜박이는 파란 커서 */
+}
+
+.listen-textarea:focus {
+  border-color: var(--duo-blue-border);
+  background-color: #ffffff;
+}
+
+/* ==========================================================================
+   하단 확인 버튼 & 12단계 정답/오답 피드백 띠 (0.2초 슬라이드 업)
+   ========================================================================== */
+
+.lesson-footer {
+  flex-shrink: 0;
+  padding: 12px 20px 18px;
+  border-top: 2px solid var(--duo-border);
+  background-color: #ffffff;
+}
+
+.feedback-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 20px 20px;
+  animation: slide-up-banner 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 40;
+}
+
+.feedback-banner--correct {
+  background-color: var(--duo-green-light); /* 연두 #d7ffb8 */
+  color: var(--duo-green-text);
+}
+
+.feedback-banner--wrong {
+  background-color: var(--duo-red-light); /* 연한 빨강 #ffdfe0 */
+  color: var(--duo-red-shadow);
+}
+
+.feedback-banner__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.feedback-banner__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feedback-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.feedback-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feedback-icon-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.78;
+  cursor: pointer;
+  padding: 4px;
+  font-size: 16px;
+}
+
+.feedback-sub {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}

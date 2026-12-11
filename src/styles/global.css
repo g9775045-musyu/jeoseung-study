@@ -1,0 +1,315 @@
+/* ==========================================================================
+   전역 스타일 및 3D 입체 컴포넌트 기본 스타일
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-main);
+  font-weight: 600; /* 본문 기본 굵기 600 */
+  color: var(--duo-text);
+  background-color: #eef2f5; /* 데스크톱에서 휴대폰 프레임 밖 배경 */
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 800; /* 제목 굵기 800~900 */
+  letter-spacing: -0.02em;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   휴대폰 390×844 프레임 (PhoneShell)
+   ========================================================================== */
+
+.phone-stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+}
+
+.phone-shell {
+  position: relative;
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background-color: var(--duo-bg);
+  border-radius: 44px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.16),
+    0 0 0 10px #1e1e1e,
+    0 0 0 12px #3a3a3a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 모바일 화면(폭 430px 이하)에서는 바깥 베젤 없이 꽉 차게 표시 */
+@media (max-width: 430px) {
+  .phone-stage {
+    padding: 0;
+    background-color: var(--duo-bg);
+  }
+
+  .phone-shell {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* 상단 iOS 스타일 9:41 상태 막대 */
+.status-bar {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 24px 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--duo-bg);
+  color: #111111;
+  font-size: 15px;
+  font-weight: 800;
+  z-index: 50;
+}
+
+.status-bar__time {
+  letter-spacing: 0.01em;
+}
+
+.status-bar__icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 앱 본문 스크롤 영역 */
+.phone-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--duo-bg);
+}
+
+/* 스크롤바 깔끔하게 숨김 */
+.phone-content::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 하단 홈 인디케이터(아이폰 하단 검정 막대) */
+.home-indicator-wrap {
+  flex-shrink: 0;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--duo-bg);
+}
+
+.home-indicator {
+  width: 134px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: #111111;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   3D 입체 버튼 (DuoButton)
+   - 모서리 16px, 아래 4px 진한 그림자
+   - 누르면(active) 아래로 3px 이동 + 그림자 1px로 줄어듦
+   ========================================================================== */
+
+.duo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: var(--radius-btn);
+  border: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease,
+    background-color 0.12s ease;
+  /* 기본 상태: 아래쪽 4px 입체 그림자 */
+  transform: translateY(0);
+  box-shadow: 0 var(--shadow-depth) 0 var(--btn-shadow, var(--duo-green-shadow));
+  background-color: var(--btn-bg, var(--duo-green));
+  color: var(--btn-color, var(--duo-white));
+}
+
+.duo-btn--full {
+  width: 100%;
+}
+
+/* 눌렸을 때: 3px 아래로 내려가고 그림자는 1px만 남음 */
+.duo-btn:not(:disabled):active,
+.duo-btn--pressed:not(:disabled) {
+  transform: translateY(var(--press-offset));
+  box-shadow: 0 var(--shadow-pressed) 0 var(--btn-shadow, var(--duo-green-shadow));
+}
+
+/* 버튼 색상 변형 */
+.duo-btn--green {
+  --btn-bg: var(--duo-green);
+  --btn-shadow: var(--duo-green-shadow);
+  --btn-color: var(--duo-white);
+}
+
+.duo-btn--blue {
+  --btn-bg: var(--duo-blue);
+  --btn-shadow: var(--duo-blue-shadow);
+  --btn-color: var(--duo-white);
+}
+
+.duo-btn--red {
+  --btn-bg: var(--duo-red);
+  --btn-shadow: var(--duo-red-shadow);
+  --btn-color: var(--duo-white);
+}
+
+.duo-btn--orange {
+  --btn-bg: var(--duo-orange);
+  --btn-shadow: var(--duo-orange-shadow);
+  --btn-color: var(--duo-white);
+}
+
+.duo-btn--yellow {
+  --btn-bg: var(--duo-yellow);
+  --btn-shadow: var(--duo-yellow-shadow);
+  --btn-color: #ffffff;
+}
+
+.duo-btn--white {
+  --btn-bg: var(--duo-white);
+  --btn-shadow: var(--duo-border);
+  --btn-color: var(--duo-blue);
+  border: 2px solid var(--duo-border);
+}
+
+.duo-btn--outline {
+  --btn-bg: var(--duo-white);
+  --btn-shadow: var(--duo-border);
+  --btn-color: var(--duo-text);
+  border: 2px solid var(--duo-border);
+}
+
+/* 비활성화 상태 (고르기 전 회색 '확인' 버튼 등) */
+.duo-btn:disabled {
+  background-color: var(--duo-border);
+  color: var(--duo-text-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: translateY(2px);
+}
+
+/* ==========================================================================
+   3D 입체 카드 (DuoCard) - 그림 고르기, 통계 카드 등
+   - 테두리 2px, 아래쪽만 두껍게(4px) 그림자 효과
+   ========================================================================== */
+
+.duo-card {
+  position: relative;
+  background-color: var(--duo-white);
+  border: 2px solid var(--duo-border);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-btn);
+  padding: 14px;
+  color: var(--duo-text);
+  transition:
+    transform 0.06s ease,
+    border-bottom-width 0.06s ease,
+    border-color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.duo-card--interactive {
+  cursor: pointer;
+}
+
+.duo-card--interactive:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* 카드를 눌렀을 때(선택됨): 연한 파랑 바탕 + 파란 테두리 */
+.duo-card--selected {
+  background-color: var(--duo-blue-light);
+  border-color: var(--duo-blue-border);
+  border-bottom-color: var(--duo-blue-border);
+  color: var(--duo-blue);
+}
+
+/* ==========================================================================
+   3D 단어 조각 (WordChip) - 문장 번역 문제용
+   - 아래 테두리만 4px 두껍게, 누르면 3px 내려가는 손맛
+   ========================================================================== */
+
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: var(--radius-chip);
+  border: 2px solid var(--duo-border);
+  border-bottom-width: 4px;
+  background-color: var(--duo-white);
+  color: var(--duo-text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.06s ease,
+    border-bottom-width 0.06s ease,
+    background-color 0.12s ease;
+}
+
+.word-chip:not(:disabled):active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* 원래 자리에 남는 회색 빈칸 상태 */
+.word-chip--placeholder {
+  background-color: var(--duo-border);
+  border-color: var(--duo-border);
+  border-bottom-width: 2px;
+  color: transparent;
+  cursor: default;
+  pointer-events: none;
+}
