@@ -24,7 +24,7 @@ export const CN_COURSE = {
             { en: '打包带走 (다바오 따이저우)', speak: '打包带走', ko: '포장해서 가져갈게요', tip: '카페·식당 테이크아웃 필수 표현이에요.' },
             { en: '少冰，少糖 (샤오빙, 샤오탕)', speak: '少冰，少糖', ko: '얼음 적게, 덜 달게 해주세요', tip: '밀크티나 커피 주문할 때 정말 유용해요.' },
           ],
-          nodes: buildUnitNodes('cn-u1', '베이징 카페', 'completed'),
+          nodes: buildUnitNodes('cn-u1', '베이징 카페', 'active'),
           questions: buildRealLifeQuestions('cn-u1', [
             { target: '我要一杯咖啡', ko: '커피 한 잔 주세요', words: ['我要', '一杯', '咖啡'], distractors: ['茶', '水'], accepted: ['wo yao yi bei kafei'] },
             { target: '打包带走', ko: '포장해서 가져갈게요', words: ['打包', '带走'], distractors: ['这里', '喝'], accepted: ['dabao daizou'] },

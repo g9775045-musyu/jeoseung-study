@@ -24,7 +24,7 @@ export const JP_COURSE = {
             { en: '持ち帰りでお願いします', speak: '持ち帰りでお願いします', ko: '포장으로 부탁드립니다', tip: '테이크아웃할 때 꼭 쓰는 표현이에요.' },
             { en: 'おすすめは何ですか', speak: 'おすすめは何ですか', ko: '추천 메뉴가 뭔가요?', tip: '카페나 맛집에서 점원에게 물어보세요.' },
           ],
-          nodes: buildUnitNodes('jp-u1', '도쿄 카페 주문', 'completed'),
+          nodes: buildUnitNodes('jp-u1', '도쿄 카페 주문', 'active'),
           questions: buildRealLifeQuestions('jp-u1', [
             { target: 'コーヒーをください', ko: '커피 주세요', words: ['コーヒー', 'を', 'ください'], distractors: ['みず', 'です'], accepted: ['koohii wo kudasai', 'coffee'] },
             { target: '持ち帰りでお願いします', ko: '포장으로 부탁합니다', words: ['持ち帰り', 'で', 'お願いします'], distractors: ['店内', 'ください'], accepted: ['mochikaeri de onegaishimasu'] },

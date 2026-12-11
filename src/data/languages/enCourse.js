@@ -24,7 +24,7 @@ export const EN_COURSE = {
             { en: 'Could I have it with oat milk?', ko: '오트 밀크로 바꿀 수 있을까요?', tip: '우유 변경, 덜 달게(less sweet) 등 커스텀에 써요.' },
             { en: 'For here or to go?', ko: '매장에서 드시나요, 포장하시나요?', tip: '포장은 "To go, please."로 답해요.' },
           ],
-          nodes: buildUnitNodes('en-u1', '카페 주문', 'completed'),
+          nodes: buildUnitNodes('en-u1', '카페 주문', 'active'),
           questions: buildRealLifeQuestions('en-u1', [
             { target: 'Can I get an iced latte?', ko: '아이스 라떼 한 잔 주실래요?', words: ['Can', 'I', 'get', 'an', 'iced', 'latte'], distractors: ['check', 'milk'] },
             { target: 'For here or to go?', ko: '여기서 드시나요, 포장하시나요?', words: ['For', 'here', 'or', 'to', 'go'], distractors: ['please', 'coffee'] },

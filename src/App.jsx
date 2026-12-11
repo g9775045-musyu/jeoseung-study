@@ -35,7 +35,7 @@ import {
 const HEART_REFILL_SECONDS = 4 * 60 * 60;
 const STORAGE_KEY_DECKS = 'reaper_study_custom_decks_v1';
 const STORAGE_KEY_MISTAKES = 'reaper_study_mistakes_v1';
-const STORAGE_KEY_STATS = 'reaper_study_stats_v1';
+const STORAGE_KEY_STATS = 'reaper_study_stats_v2';
 
 function loadJson(key, fallback) {
   try {
@@ -63,15 +63,15 @@ function formatCountdown(sec) {
 export default function App() {
   const savedStats = loadJson(STORAGE_KEY_STATS, {
     courseCode: 'en',
-    streak: 7,
-    totalXp: 1240,
+    streak: 0,
+    totalXp: 0,
   });
 
   const [activeTab, setActiveTab] = useState('home'); // 'home' | 'studio' | 'practice' | 'profile'
   const [courseCode, setCourseCode] = useState(savedStats.courseCode || 'en');
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
-  const [streak, setStreak] = useState(savedStats.streak ?? 7);
-  const [totalXp, setTotalXp] = useState(savedStats.totalXp ?? 1240);
+  const [streak, setStreak] = useState(savedStats.streak ?? 0);
+  const [totalXp, setTotalXp] = useState(savedStats.totalXp ?? 0);
   const [hearts, setHearts] = useState(5);
   const [heartTimerSec, setHeartTimerSec] = useState(HEART_REFILL_SECONDS);
 
@@ -153,8 +153,8 @@ export default function App() {
         const cloud = await fetchCloudStudyData(user);
         if (cloud?.profile) {
           setCourseCode(cloud.profile.courseCode || 'en');
-          setStreak(cloud.profile.streak ?? 7);
-          setTotalXp(cloud.profile.totalXp ?? 1240);
+          setStreak(cloud.profile.streak ?? 0);
+          setTotalXp(cloud.profile.totalXp ?? 0);
           setHearts(cloud.profile.hearts ?? 5);
         } else {
           await syncProfileToCloud(user, { courseCode, streak, totalXp, hearts });

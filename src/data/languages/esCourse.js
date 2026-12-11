@@ -24,7 +24,7 @@ export const ES_COURSE = {
             { en: 'La cuenta, por favor', speak: 'La cuenta, por favor', ko: '계산서 주세요', tip: '식사 후 점원에게 꼭 쓰는 필수 문장이에요.' },
             { en: 'Para llevar, por favor', speak: 'Para llevar, por favor', ko: '포장해 주세요', tip: '테이크아웃 요청 표현이에요.' },
           ],
-          nodes: buildUnitNodes('es-u1', '마드리드 카페', 'completed'),
+          nodes: buildUnitNodes('es-u1', '마드리드 카페', 'active'),
           questions: buildRealLifeQuestions('es-u1', [
             { target: 'Un café con leche, por favor.', ko: '카페라떼 한 잔 주세요.', words: ['Un', 'café', 'con', 'leche', 'por', 'favor'], distractors: ['agua'] },
             { target: 'La cuenta, por favor.', ko: '계산서 주세요.', words: ['La', 'cuenta', 'por', 'favor'], distractors: ['pan', 'hola'] },
